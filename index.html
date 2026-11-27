@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bilgi Diyarı – Oyna, Öğren, Yüksel!</title>
+<style>
+:root{--bg:#fff8ee;--card:#fff;--ink:#2b2140;--mute:#6b6280;--p:#7c3aed;--p2:#ff7a45;--ac:#0f9f8f;--bad:#e11d48;--line:#eadfce;--hero:linear-gradient(135deg,#7c3aed,#ec4899 60%,#ff7a45);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17122a;--card:#221a3c;--ink:#f4efff;--mute:#b3a9cc;--line:#352b57;--p:#a78bfa;--ac:#2dd4bf;--bad:#fb7185}}
+:root[data-theme="dark"]{--bg:#17122a;--card:#221a3c;--ink:#f4efff;--mute:#b3a9cc;--line:#352b57;--p:#a78bfa;--ac:#2dd4bf;--bad:#fb7185}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5}
+.w{max-width:1040px;margin:0 auto;padding:0 20px}
+.hide{display:none!important}
+nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0;font-weight:800}
+nav a,nav button{color:var(--ink);text-decoration:none;font-weight:700;margin-left:14px;font-size:.95rem;background:none;border:0;font-family:inherit;cursor:pointer}
+.logo{font-size:1.25rem}
+.hero{background:var(--hero);color:#fff;border-radius:28px;padding:40px 26px;display:grid;grid-template-columns:1fr 1.05fr;gap:26px;align-items:center}
+.hero h1{font-size:clamp(2rem,5vw,3.1rem);line-height:1.1;margin:0 0 12px}
+.hero p{font-size:1.1rem;margin:0 0 16px}
+.chips span{display:inline-block;background:rgba(255,255,255,.2);padding:6px 12px;border-radius:99px;margin:0 6px 6px 0;font-weight:700;font-size:.85rem}
+.box{background:var(--card);color:var(--ink);border-radius:22px;padding:20px;box-shadow:0 14px 34px rgba(0,0,0,.2)}
+.tabs{display:flex;gap:6px;background:var(--bg);padding:5px;border-radius:14px;margin-bottom:10px}
+.tabs button{flex:1;border:0;padding:9px;border-radius:10px;background:transparent;color:var(--mute);font:inherit;font-weight:800;cursor:pointer}
+.tabs button.on{background:var(--p);color:#fff}
+label{display:block;font-size:.78rem;font-weight:800;color:var(--mute);margin:9px 0 3px}
+label em{font-style:normal;font-weight:600}
+input,select{width:100%;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}
+input:focus,select:focus{outline:none;border-color:var(--p)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{display:block;width:100%;margin-top:14px;border:0;border-radius:14px;padding:13px;background:var(--p2);color:#fff;font:inherit;font-weight:900;font-size:1rem;cursor:pointer}
+.btn.alt{background:var(--p)}
+.btn:hover{filter:brightness(1.08)}
+.msg{margin-top:10px;font-weight:800;color:var(--bad);min-height:1.3em;text-align:center;font-size:.9rem}
+h2{font-size:1.8rem;margin:50px 0 6px}
+.sub{color:var(--mute);margin:0 0 20px}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.f{background:var(--card);border-radius:20px;padding:20px;border-left:6px solid var(--ac)}
+.f:nth-child(even){border-left-color:var(--p2)}
+.f h3{margin:6px 0}.f p{margin:0;color:var(--mute)}
+.lg{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.lg span{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:3px 9px;font-size:.82rem;font-weight:800}
+.band{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:44px 0 0;font-weight:800}
+.band span{background:var(--card);border:2px solid var(--line);padding:8px 16px;border-radius:99px}
+.band span::before{content:"✓ ";color:var(--ac)}
+footer{text-align:center;color:var(--mute);padding:36px 0 28px;font-size:.9rem}
+/* oyunlar sayfası */
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:var(--card);border:2px solid var(--line);border-radius:20px;padding:12px 16px;margin-top:14px}
+.me{font-weight:900}.me small{display:block;color:var(--mute);font-weight:700}
+.st span{background:var(--bg);border-radius:99px;padding:5px 12px;font-weight:800;margin-left:6px}
+.games{display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:14px}
+.g{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:18px;transition:.2s;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.g:hover{transform:translateY(-4px) rotate(-1deg);border-color:var(--p)}
+.g i{font-style:normal;font-size:2rem;display:block;margin-bottom:6px}
+.g b{display:block}.g small{color:var(--mute)}
+.arena{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:24px;margin-top:20px;text-align:center}
+.prog{height:10px;background:var(--bg);border-radius:9px;overflow:hidden;margin:10px 0 18px}
+.prog div{height:100%;background:var(--hero);width:0;transition:width .3s}
+.q{font-size:clamp(1.5rem,5vw,2.4rem);font-weight:900;margin:14px 0 20px;min-height:3rem}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:520px;margin:0 auto}
+.opts button{padding:16px;border-radius:16px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:1.2rem;font-weight:800;cursor:pointer}
+.opts button:hover{border-color:var(--p)}
+.opts .ok{background:var(--ac);color:#fff;border-color:var(--ac)}
+.opts .no{background:var(--bad);color:#fff;border-color:var(--bad)}
+.read{font-size:1.25rem;font-weight:700;background:var(--bg);border-radius:16px;padding:18px;max-width:560px;margin:0 auto 12px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:14px}.ac{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px;text-align:center}.ac i{font-style:normal;font-size:1.6rem;display:block}.ac b{font-size:1.6rem}.ac small{display:block;color:var(--mute);font-weight:700}.panel{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px;margin-top:14px}.tl{display:grid;grid-template-columns:2fr 1fr auto;gap:8px;margin-bottom:10px}.panel button,#tb button{border:0;border-radius:9px;background:var(--p);color:#fff;font:inherit;font-weight:800;padding:6px 10px;cursor:pointer;margin:2px}#tb{border-collapse:collapse;width:100%;font-size:.88rem;min-width:780px}#tb th,#tb td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left}#tb th{color:var(--mute)}.ann{background:var(--card);border:2px solid var(--p2);border-radius:16px;padding:12px 16px;margin-top:14px;font-weight:800}#ct{width:100%;height:150px;margin-top:10px;font-family:monospace;font-size:.8rem;background:var(--bg);color:var(--ink);border:2px solid var(--line);border-radius:12px}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding:28px 18px}.tl{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="w">
+
+<!-- ANA SAYFA -->
+<div id="home">
+<nav><div class="logo">🧭 Bilgi Diyarı</div><div><a href="#arena">Arena</a><a href="#basla">Giriş / Kayıt</a></div></nav>
+<section class="hero" id="basla">
+<div>
+<div class="chips"><span>🆓 Tamamen ücretsiz</span><span>👩‍🏫 Öğretmen takibi</span></div>
+<h1>Keşfet, yarış, zirveye yürü!</h1>
+<p>Hızlı okuma, dört işlem ve İngilizce oyunlarıyla öğren; arkadaşlarınla düello yap, okulunu liderliğe taşı.</p>
+</div>
+<div class="box">
+<div class="tabs"><button class="on" data-t="giris">Giriş yap</button><button data-t="kayit">Kayıt ol</button></div>
+<div id="giris">
+<label>Kullanıcı adı</label><input id="u1" autocomplete="username" placeholder="örn. kaplan_07">
+<label>Şifre</label><input id="p1" type="password" autocomplete="current-password" placeholder="••••••">
+<button class="btn" data-go="giris">Oyuna başla! 🎮</button>
+</div>
+<div id="kayit" class="hide">
+<div class="row"><div><label>Ad Soyad</label><input id="ad" placeholder="Adın Soyadın"></div><div><label>Kullanıcı adı</label><input id="u2" placeholder="Takma ad seç"></div></div>
+<label>Gmail <em>(isteğe bağlı – şifreni unutursan lazım olur)</em></label><input id="em" type="email" placeholder="ornek@gmail.com">
+<div class="row"><div><label>İl</label><select id="il"></select></div><div><label>İlçe</label><select id="ilce"></select></div></div>
+<div class="row"><div><label>Sınıf</label><select id="sn"></select></div><div><label>Okul</label><input id="ok" placeholder="Okulunun adı"></div></div>
+<label>Şifre</label><input id="p2" type="password" autocomplete="new-password" placeholder="En az 6 karakter">
+<label style="display:flex;gap:8px;align-items:center;font-weight:700"><input type="checkbox" id="kv" style="width:auto"> KVKK ve kullanıcı sözleşmesini okudum, kabul ediyorum.</label>
+<button class="btn" data-go="kayit">Profilimi oluştur! 🚀</button>
+</div>
+<div class="msg" id="msg"></div>
+</div>
+</section>
+
+<h2 id="arena">Arenada seni neler bekliyor?</h2>
+<p class="sub">Giriş yaptıktan sonra 10 oyun adası seni bekliyor. Oynadıkça güçlen, arkadaşlarınla yarış.</p>
+<div class="feat">
+<div class="f"><div>⚔️</div><h3>Canlı düello</h3><p>Çevrimiçi bir arkadaşını seç, meydan oku, hızını göster.</p></div>
+<div class="f"><div>🏆</div><h3>Kupa ligleri</h3><p>Maç kazan, Çaylak’tan Efsane Şampiyon’a yüksel.</p><div class="lg"><span>🔰 Çaylak</span><span>🥉</span><span>🥈</span><span>🥇</span><span>💎</span><span>👑</span></div></div>
+<div class="f"><div>🪙</div><h3>Altın ve mağaza</h3><p>Çerçeve, avatar, isim rengi ve unvanlarla tarzını yansıt.</p></div>
+<div class="f"><div>🔥</div><h3>Günlük seri</h3><p>Her gün gel, serini büyüt. Her 10 günde bir seri dondurma hediyesi!</p></div>
+<div class="f"><div>🏔️</div><h3>Zirve panosu</h3><p>Sınıf, okul ve il sıralamasında adını en üste yazdır.</p></div>
+</div>
+<div class="band"><span>Reklam yok</span><span>Verilerin güvende</span><span>Öğretmen paneli</span></div>
+</div>
+
+<!-- OYUNLAR SAYFASI -->
+<div id="lobby" class="hide">
+<nav><div class="logo">🧭 Bilgi Diyarı</div><div><button id="cik">Çıkış yap</button></div></nav>
+<div class="bar"><div class="me"><span id="av">🦊</span> <span id="nm"></span><small id="inf"></small></div><div class="st"><span>🪙 <b id="gold">0</b></span><span>⭐ <b id="pts">0</b></span></div></div>
+<div id="duy" class="hide ann"></div>
+<div id="pick">
+<h2 style="margin-top:28px">10 oyun adası</h2>
+<p class="sub">Bir oyun seç, 10 soruyu doğru ve hızlı cevapla.</p>
+<div class="games" id="games"></div>
+</div>
+<div id="play" class="arena hide">
+<div style="display:flex;justify-content:space-between;font-weight:800"><span id="gt"></span><span id="sc"></span></div>
+<div class="prog"><div id="pb"></div></div>
+<div id="rd" class="read hide"></div>
+<div class="q" id="q"></div>
+<div class="opts" id="op"></div>
+<div id="end" class="hide"></div>
+<button class="btn alt" id="back" style="max-width:260px;margin:22px auto 0">← Oyunlara dön</button>
+</div>
+</div>
+
+<div id="admin" class="hide">
+<nav><div class="logo">🛡️ Yönetim Paneli</div><div><button id="cik2">Çıkış yap</button></div></nav>
+<div class="cards" id="ast"></div>
+<div class="panel"><b>📢 Öğrencilere duyuru</b><div style="display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:8px"><input id="dy" placeholder="Oyunlar sayfasında görünecek mesaj (boş bırakırsan kalkar)"><button id="dyk">Kaydet</button></div></div>
+<div class="panel"><div class="tl"><input id="ara" placeholder="Ara: ad, kullanıcı, okul, il…"><select id="fs"></select><button id="csv">CSV göster</button></div><div style="overflow-x:auto"><table id="tb"></table></div><textarea id="ct" class="hide" readonly></textarea></div>
+<p style="color:var(--mute);font-size:.85rem;margin-top:12px">Not: Bu panel yalnızca bu tarayıcıda kayıtlı öğrencileri gösterir.</p>
+</div>
+<footer>© Bilgi Diyarı – örnek tasarım</footer>
+</div>
+
+<script>
+var $=function(i){return document.getElementById(i)};
+var R=function(a,b){return Math.floor(Math.random()*(b-a+1))+a};
+var sh=function(a){return a.map(function(x){return[Math.random(),x]}).sort(function(a,b){return a[0]-b[0]}).map(function(x){return x[1]})};
+function mk(ans,alt){var s={};s[ans]=1;var o=[ans],n=0;while(o.length<4&&n++<60){var v=alt();if(!s[v]){s[v]=1;o.push(v)}}o=sh(o);return{o:o,a:o.indexOf(ans)}}
+function num(c,f){var r=mk(c,f);return{opts:r.o,a:r.a}}
+function pick(list,key,ans,q){var r=mk(ans,function(){return list[R(0,list.length-1)][key]});return{q:q,opts:r.o,a:r.a}}
+
+var TR=[["büyük","iri"],["küçük","ufak"],["hızlı","çabuk"],["güzel","hoş"],["cesur","yürekli"],["mutlu","sevinçli"],["zor","güç"],["yol","cadde"],["okul","mektep"],["dost","arkadaş"]];
+var EN=[["elma","apple"],["kitap","book"],["su","water"],["kedi","cat"],["okul","school"],["ev","house"],["güneş","sun"],["arkadaş","friend"],["balık","fish"],["mavi","blue"],["ağaç","tree"],["süt","milk"]];
+var RD=[["Ali sabah erkenden kalktı, bahçedeki üç elma ağacını suladı ve sonra okula gitti.","Ali kaç ağaç suladı?","3",["2","4","5"]],["Zeynep kütüphaneden mavi bir kitap aldı ve parkta bir saat okudu.","Kitabın rengi neydi?","Mavi",["Kırmızı","Yeşil","Sarı"]],["Kar yağınca çocuklar bahçede büyük bir kardan adam yaptı ve ona kırmızı bir atkı taktı.","Atkının rengi neydi?","Kırmızı",["Mavi","Beyaz","Siyah"]],["Mert hafta sonu dedesiyle balık tutmaya gitti; iki balık yakaladılar.","Kaç balık yakaladılar?","2",["1","3","4"]],["Ayşe’nin kedisi her akşam saat altıda mama istemek için kapının önüne gelir.","Kedi saat kaçta kapıya gelir?","6",["5","7","8"]]];
+
+var GAMES=[
+{e:"📖",n:"Hızlı Okuma",d:"Gözlerin yıldırım gibi",g:function(){var r=RD[R(0,RD.length-1)],o=sh([r[2]].concat(r[3]));return{read:r[0],ms:3500,q:r[1],opts:o,a:o.indexOf(r[2])}}},
+{e:"⚔️",n:"Çarpım Savaşı",d:"Tabloyla kapış",g:function(){var a=R(2,12),b=R(2,12),c=a*b;return pick0(a+" × "+b+" = ?",c,function(){return c+R(-9,9)})}},
+{e:"🤖",n:"Dört İşlem Yolculuğu",d:"Kolaydan efsaneye",g:function(){var t=R(0,3),a=R(10,99),b=R(2,50),c,s;if(t==0){c=a+b;s="+"}else if(t==1){if(b>a){var x=a;a=b;b=x}c=a-b;s="−"}else if(t==2){a=R(3,15);b=R(3,15);c=a*b;s="×"}else{b=R(2,12);c=R(2,15);a=b*c;s="÷"}return pick0(a+" "+s+" "+b+" = ?",c,function(){return c+R(-10,10)})}},
+{e:"🔢",n:"Ritim Sayma",d:"Sayılarla ritim tut",g:function(){var a=R(1,20),d=R(2,9),c=a+4*d;return pick0(a+", "+(a+d)+", "+(a+2*d)+", "+(a+3*d)+", ?",c,function(){return c+R(-8,8)})}},
+{e:"⏱️",n:"Atlamalı Sayma",d:"2’şer, 5’er, 100’er",g:function(){var s=[2,5,10,25,100][R(0,4)],k=R(2,9),c=s*(k+1);return pick0(s+"’er ritmik sayarken "+s*k+" sayısından sonra ne gelir?",c,function(){return c+s*R(-3,3)})}},
+{e:"🌿",n:"Kök Arenası",d:"Kökleri en hızlı bul",g:function(){var n=R(2,15);return pick0("√"+n*n+" = ?",n,function(){return n+R(-4,4)})}},
+{e:"🚀",n:"Üslü Roket",d:"Kuvvetin gücü",g:function(){var a=R(2,9),b=R(2,3),c=Math.pow(a,b);return pick0(a+(b==2?"²":"³")+" = ?",c,function(){return c+R(-12,12)})}},
+{e:"📝",n:"Kelime Avı",d:"Hazineni büyüt",g:function(){var w=TR[R(0,TR.length-1)];return pick(TR,1,w[1],"“"+w[0]+"” kelimesinin eş anlamlısı?")}},
+{e:"🌍",n:"English Hunt",d:"İngilizce kelime avı",g:function(){var w=EN[R(0,EN.length-1)];return pick(EN,1,w[1],"“"+w[0]+"” İngilizce ne demek?")}},
+{e:"🧩",n:"İngilizce Bulmaca",d:"Harfleri doğru sırala",g:function(){var w=EN[R(0,EN.length-1)][1],s=w;for(var i=0;i<9&&s==w;i++)s=sh(w.split("")).join("");var r=mk(w,function(){return EN[R(0,EN.length-1)][1]});return{q:s.toUpperCase()+" → ?",opts:r.o,a:r.a}}}
+];
+function pick0(q,c,f){var r=mk(c,function(){var v=f();return v<0?-v:v});return{q:q,opts:r.o,a:r.a}}
+
+/* --- il / ilçe / sınıf --- */
+var IL={"İstanbul":["Kadıköy","Üsküdar","Beşiktaş","Esenyurt","Pendik"],"Ankara":["Çankaya","Keçiören","Yenimahalle","Mamak"],"İzmir":["Konak","Bornova","Karşıyaka","Buca"],"Bursa":["Osmangazi","Nilüfer","Yıldırım"],"Antalya":["Muratpaşa","Konyaaltı","Kepez","Alanya"],"Diğer":["Merkez"]};
+var ils=$("il");ils.innerHTML='<option value="">İlini seç…</option>'+Object.keys(IL).map(function(k){return"<option>"+k+"</option>"}).join("");
+function fill(){var l=IL[ils.value]||[];$("ilce").innerHTML=l.length?l.map(function(k){return"<option>"+k+"</option>"}).join(""):"<option>Önce ilini seç</option>"}
+ils.onchange=fill;fill();
+$("sn").innerHTML=[2,3,4,5,6,7,8].map(function(n){return"<option>"+n+". Sınıf</option>"}).join("");
+
+/* --- depolama (hata olursa bellekte kalır) --- */
+var mem={users:{},cur:null};
+function load(){try{var s=localStorage.getItem("bd");if(s)mem=JSON.parse(s)}catch(e){}}
+function save(){try{localStorage.setItem("bd",JSON.stringify(mem))}catch(e){}}
+load();
+
+/* --- sekmeler / giriş / kayıt --- */
+var msg=$("msg");
+document.querySelectorAll(".tabs button").forEach(function(b){b.onclick=function(){document.querySelectorAll(".tabs button").forEach(function(x){x.classList.toggle("on",x===b)});$("giris").classList.toggle("hide",b.dataset.t!=="giris");$("kayit").classList.toggle("hide",b.dataset.t!=="kayit");msg.textContent=""}});
+document.querySelectorAll("[data-go]").forEach(function(b){b.onclick=function(){
+if(b.dataset.go==="giris"){var u=$("u1").value.trim().toLowerCase(),p=$("p1").value;if(u==="yonetici"){if(p===ADMIN_PASS){mem.cur="@admin";save();route()}else msg.textContent="Yönetici şifresi hatalı.";return}var x=mem.users[u];
+ if(!x||x.p!==p){msg.textContent="Kullanıcı adı veya şifre hatalı. İlk kez mi geldin? Kayıt ol!";return}
+ mem.cur=u;save();route();return}
+var u=$("u2").value.trim().toLowerCase(),em=$("em").value.trim();
+if(!$("ad").value.trim()||!u){msg.textContent="Ad soyad ve kullanıcı adı gerekli.";return}
+if(em&&!/^[^\s@]+@gmail\.com$/i.test(em)){msg.textContent="Gmail adresi “@gmail.com” ile bitmeli (ya da boş bırak).";return}
+if(!ils.value){msg.textContent="Lütfen ilini seç.";return}
+if(!$("ok").value.trim()){msg.textContent="Okulunun adını yaz.";return}
+if($("p2").value.length<6){msg.textContent="Şifre en az 6 karakter olmalı.";return}
+if(!$("kv").checked){msg.textContent="Devam etmek için KVKK metnini kabul et.";return}
+if(mem.users[u]||u==="yonetici"){msg.textContent="Bu kullanıcı adı alınmış.";return}
+mem.users[u]={ad:$("ad").value.trim(),u:u,p:$("p2").value,em:em,il:ils.value,ilce:$("ilce").value,sn:$("sn").value,ok:$("ok").value.trim(),gold:0,pts:0,av:["🦊","🐯","🦉","🐼","🦁","🐸"][R(0,5)]};
+mem.cur=u;save();route()}});
+$("cik").onclick=function(){mem.cur=null;save();location.hash="";route()};
+
+/* --- sayfa yönlendirme --- */
+function me(){return mem.users[mem.cur]}
+function route(){var m=me(),A=mem.cur==="@admin";$("home").classList.toggle("hide",!!m||A);$("lobby").classList.toggle("hide",!m);$("admin").classList.toggle("hide",!A);if(A){if(location.hash!=="#yonetim")location.hash="yonetim";$("dy").value=mem.duyuru||"";admin();window.scrollTo(0,0);return}
+if(m){if(location.hash!=="#oyunlar")location.hash="oyunlar";$("nm").textContent=m.ad;$("duy").textContent="📢 "+(mem.duyuru||"");$("duy").classList.toggle("hide",!mem.duyuru);$("av").textContent=m.av;$("inf").textContent=m.sn+" · "+m.ok+" · "+m.ilce+"/"+m.il;stats();lobby()}
+window.scrollTo(0,0)}
+function stats(){var m=me();$("gold").textContent=m.gold;$("pts").textContent=m.pts}
+window.addEventListener("hashchange",function(){if(me()&&location.hash!=="#oyunlar"){location.hash="oyunlar"}});
+
+/* --- oyunlar --- */
+function lobby(){$("pick").classList.remove("hide");$("play").classList.add("hide");var g=$("games");g.innerHTML="";
+GAMES.forEach(function(x,i){var b=document.createElement("button");b.className="g";b.innerHTML="<i>"+x.e+"</i><b>"+x.n+"</b><small>"+x.d+"</small>";b.onclick=function(){start(i)};g.appendChild(b)})}
+var G,n,score,lock;
+function start(i){G=GAMES[i];n=0;score=0;$("pick").classList.add("hide");$("play").classList.remove("hide");$("end").classList.add("hide");$("op").classList.remove("hide");$("gt").textContent=G.e+" "+G.n;next()}
+function next(){lock=false;if(n>=10)return finish();var Q=G.g();n++;$("sc").textContent="Soru "+n+"/10 · ⭐ "+score;$("pb").style.width=(n-1)*10+"%";
+function ask(){$("rd").classList.add("hide");$("q").textContent=Q.q;var o=$("op");o.innerHTML="";Q.opts.forEach(function(t,k){var b=document.createElement("button");b.textContent=t;b.onclick=function(){if(lock)return;lock=true;var ok=k===Q.a;b.className=ok?"ok":"no";if(!ok)o.children[Q.a].className="ok";if(ok)score++;$("sc").textContent="Soru "+n+"/10 · ⭐ "+score;setTimeout(next,ok?500:1100)};o.appendChild(b)})}
+if(Q.read){$("op").innerHTML="";$("q").textContent="Dikkatle oku… 👀";$("rd").textContent=Q.read;$("rd").classList.remove("hide");setTimeout(ask,Q.ms)}else ask()}
+function finish(){$("pb").style.width="100%";$("rd").classList.add("hide");$("op").classList.add("hide");var m=me(),gold=score*2;m.pts+=score*10;m.gold+=gold;save();stats();
+$("q").textContent=score>=8?"Harikasın! 🏆":score>=5?"Güzel iş! 👏":"Biraz daha çalış, yapabilirsin! 💪";
+$("end").innerHTML="<p style='font-size:1.2rem;font-weight:800'>"+score+"/10 doğru · +"+score*10+" ⭐ · +"+gold+" 🪙</p><button class='btn' id='ag' style='max-width:260px;margin:12px auto 0'>Tekrar oyna 🔁</button>";$("end").classList.remove("hide");
+var i=GAMES.indexOf(G);$("ag").onclick=function(){start(i)}}
+var ADMIN_PASS="surgam300";
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+var armed="";
+function ab(a,u,l){return'<button data-a="'+a+'" data-u="'+esc(u)+'">'+(armed===a+u?"Emin misin?":l)+'</button>'}
+function list(){return Object.keys(mem.users).map(function(k){return mem.users[k]}).sort(function(a,b){return b.pts-a.pts})}
+function admin(){var all=list(),tp=0,tg=0,sc={};all.forEach(function(x){tp+=x.pts;tg+=x.gold;sc[x.ok]=1});
+$("ast").innerHTML=[["👥",all.length,"Öğrenci"],["⭐",tp,"Toplam puan"],["🪙",tg,"Toplam altın"],["🏫",Object.keys(sc).length,"Okul"]].map(function(c){return'<div class="ac"><i>'+c[0]+'</i><b>'+c[1]+'</b><small>'+c[2]+'</small></div>'}).join("");
+if(!$("fs").options.length)$("fs").innerHTML='<option value="">Tüm sınıflar</option>'+[2,3,4,5,6,7,8].map(function(n){return"<option>"+n+". Sınıf</option>"}).join("");
+var q=$("ara").value.toLowerCase(),f=$("fs").value;
+var rows=all.filter(function(x){return(!f||x.sn===f)&&(x.ad+x.u+x.ok+x.il).toLowerCase().indexOf(q)>-1});
+$("tb").innerHTML='<tr><th>#</th><th>Ad</th><th>Kullanıcı</th><th>Sınıf</th><th>Okul</th><th>İl</th><th>⭐</th><th>🪙</th><th>Gmail</th><th></th></tr>'+(rows.length?rows.map(function(x,i){return'<tr><td>'+(i+1)+'</td><td>'+esc(x.ad)+'</td><td>'+esc(x.u)+'</td><td>'+esc(x.sn)+'</td><td>'+esc(x.ok)+'</td><td>'+esc(x.il)+'</td><td>'+x.pts+'</td><td>'+x.gold+'</td><td>'+esc(x.em||"–")+'</td><td>'+ab("p",x.u,"+100 ⭐")+ab("r",x.u,"Puanı sıfırla")+ab("w",x.u,"Şifre: 123456")+ab("d",x.u,"Sil")+'</td></tr>'}).join(""):'<tr><atd colspan="10">Henüz öğrenci yok.</td></tr>')}
+$("tb").onclick=function(e){var b=e.target.closest("button");if(!b)return;var u=b.dataset.u,a=b.dataset.a,x=mem.users[u];if(!x)return;
+if(a!=="p"&&armed!==a+u){armed=a+u;admin();return}
+if(a==="p")x.pts+=100;else if(a==="r"){x.pts=0;x.gold=0}else if(a==="w")x.p="123456";else if(a==="d")delete mem.users[u];
+armed="";save();admin()};
+$("ara").oninput=admin;$("fs").onchange=admin;
+$("dyk").onclick=function(){mem.duyuru=$("dy").value.trim();save();$("dyk").textContent="Kaydedildi ✓";setTimeout(function(){$("dyk").textContent="Kaydet"},1200)};
+$("csv").onclick=function(){var t=$("ct");if(!t.classList.contains("hide")){t.classList.add("hide");return}
+t.value=["Ad,Kullanıcı,Sınıf,Okul,İl,İlçe,Gmail,Puan,Altın"].concat(list().map(function(x){return[x.ad,x.u,x.sn,x.ok,x.il,x.ilce,x.em||"",x.pts,x.gold].map(function(c){return'"'+String(c).replace(/"/g,'""')+'"'}).join(",")})).join("\n");t.classList.remove("hide");t.select()};
+$("cik2").onclick=$("cik").onclick;
+$("back").onclick=lobby;
+route();
+</script>
+</body>
+</html>
